@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MTN MoMo · Transfer Received</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --mtn-yellow: #FFCC00; --mtn-blue: #0047AB; --mtn-navy: #003366; --mtn-white: #FFFFFF; --mtn-text: #1F2937; --mtn-muted: #6B7280; --mtn-border: #E5E7EB; --mtn-soft: #F8FAFC; --mtn-page: #F1F5F9; --mtn-green: #22A356; --mtn-green-dark: #0A5C38; --mtn-green-soft: #E8F5EE; --mtn-green-border: #C5E4D4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', sans-serif; background: var(--mtn-page); color: var(--mtn-text); min-height: 100vh; display: flex; justify-content: center; }
+  .phone { width: 100%; max-width: 430px; min-height: 100vh; background: var(--mtn-white); display: flex; flex-direction: column; }
+  .top { background: linear-gradient(160deg, var(--mtn-green-dark) 0%, var(--mtn-green) 100%); padding: 24px 22px 30px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; text-align: center; color: #fff; position: relative; }
+  .top::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--mtn-yellow); border-top-left-radius: 20px; border-top-right-radius: 20px; }
+  .brand-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 22px; }
+  .top-logo { height: 32px; background: #fff; padding: 2px 5px; border-radius: 6px; }
+  .brand-text { font-size: 20px; font-weight: 800; color: #fff; }
+  .brand-text .brand-momo { color: var(--mtn-yellow); }
+  .check { width: 88px; height: 88px; border-radius: 50%; background: rgba(255,255,255,0.16); border: 3px solid rgba(255,255,255,0.72); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 18px; animation: popIn .55s cubic-bezier(.4, 1.4, .6, 1); }
+  .check svg { width: 46px; height: 46px; stroke: #fff; fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawCheck .55s ease-out .15s forwards; }
+  @keyframes popIn { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+  .page-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .page-sub { font-size: 13px; color: rgba(255,255,255,0.88); max-width: 320px; margin: 0 auto; }
+  .body { flex: 1; padding: 22px 20px 24px; display: flex; flex-direction: column; }
+  .amount-card { background: var(--mtn-green-soft); border: 1.5px solid var(--mtn-green-border); border-radius: 14px; padding: 20px; margin-bottom: 22px; text-align: center; }
+  .amount-card .label { font-size: 10.5px; color: var(--mtn-green-dark); font-weight: 800; text-transform: uppercase; margin-bottom: 6px; }
+  .amount-card .amount { font-size: 34px; font-weight: 900; color: var(--mtn-green-dark); }
+  .amount-card .to { font-size: 12px; color: var(--mtn-muted); margin-top: 8px; }
+  .details-panel { border: 1px solid var(--mtn-border); border-radius: 12px; margin-bottom: 22px; overflow: hidden; }
+  .details-panel .panel-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--mtn-muted); padding: 13px 18px 10px; background: var(--mtn-soft); border-bottom: 1px solid var(--mtn-border); }
+  .details-panel .panel-body { padding: 2px 18px 6px; }
+  .detail-row { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--mtn-border); font-size: 12.5px; }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .k { color: var(--mtn-muted); font-weight: 500; }
+  .detail-row .v { font-weight: 700; text-align: right; color: var(--mtn-text); }
+  .detail-row .v.code { font-family: monospace; background: #E2E8F0; padding: 1px 7px; border-radius: 4px; color: var(--mtn-navy); font-size: 11.5px; }
+  .detail-row .v.status-ok { color: var(--mtn-green); font-weight: 800; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .btn-action { padding: 13px 14px; font-size: 13px; font-weight: 700; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-outline { background: #fff; color: var(--mtn-blue); border: 1.5px solid var(--mtn-blue); }
+  .sb-footer { margin-top: auto; background: var(--mtn-navy); border-radius: 12px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; }
+  .sb-footer .foot-brand-text { font-size: 16px; font-weight: 800; color: #fff; }
+  .sb-footer .foot-brand-text .brand-momo { color: var(--mtn-yellow); }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--mtn-navy); color: #fff; padding: 11px 18px; border-radius: 9px; font-size: 12.5px; font-weight: 600; opacity: 0; transition: all .3s; z-index: 50; text-align: center; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <div class="brand-row">
+      <img class="top-logo" src="https://i.pinimg.com/1200x/f2/f9/38/f2f9385a59cf088b7b77472f3636d4fb.jpg" alt="MTN MoMo">
+      <span class="brand-text">MTN<span class="brand-momo">&nbsp;MoMo</span></span>
+    </div>
+    <div class="check"><svg viewBox="0 0 24 24"><polyline points="5 12 10 17 19 7"/></svg></div>
+    <div class="page-title" id="pageTitle">Transfer received</div>
+    <div class="page-sub" id="pageSub">The funds have been added to your MTN MoMo balance.</div>
+  </div>
+  <div class="body">
+    <div class="amount-card">
+      <span class="label" id="amountLabel">Amount received</span>
+      <span class="amount" id="amountValue">—</span>
+      <div class="to"><span id="toLabel">To</span> <strong id="toValue">—</strong></div>
+    </div>
+    <div class="details-panel">
+      <div class="panel-title" id="detailsHeading">Transaction details</div>
+      <div class="panel-body" id="detailsPanel"></div>
+    </div>
+    <div class="actions">
+      <button class="btn-action btn-outline" onclick="window.print()">Print</button>
+      <button class="btn-action btn-outline" id="copyBtn" onclick="copyReceipt()">Copy receipt</button>
+    </div>
+    <div class="sb-footer">
+      <span class="foot-brand-text">MTN<span class="brand-momo">&nbsp;MoMo</span></span>
+      <div class="foot-support"><span id="needHelpLabel">Customer Care</span><br><span id="callLabel">Call</span> <strong id="supportNum">—</strong></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+  const API_BASE = window.location.origin;
+
+  const I18N = {
+    en: { docTitle: 'MTN MoMo · Transfer Received', pageTitle: 'Transfer received', pageSub: 'The funds have been added to your MTN MoMo balance.', amountLabel: 'Amount received', toLabel: 'To', detailsHeading: 'Transaction details', copyBtn: 'Copy receipt', printBtn: 'Print', kReference: 'Reference', kSender: 'Sender', kCountry: 'Country', kPaymentMethod: 'Payment method', kService: 'Service', kPurpose: 'Purpose', kDate: 'Date', kStatus: 'Status', vStatusOk: 'Completed', copyToast: 'Receipt copied.' },
+    fr: { docTitle: 'MTN MoMo · Virement reçu', pageTitle: 'Virement reçu', pageSub: 'Les fonds ont été ajoutés à votre solde MTN MoMo.', amountLabel: 'Montant reçu', toLabel: 'À', detailsHeading: 'Détails de la transaction', copyBtn: 'Copier', printBtn: 'Imprimer', kReference: 'Référence', kSender: 'Expéditeur', kCountry: 'Pays', kPaymentMethod: 'Mode de paiement', kService: 'Service', kPurpose: 'Motif', kDate: 'Date', kStatus: 'Statut', vStatusOk: 'Terminé', copyToast: 'Reçu copié.' }
+  };
+  const urlParams = new URLSearchParams(location.search); const urlLang = (urlParams.get('lang') || '').toLowerCase(); const currentLang = I18N[urlLang] ? urlLang : 'en'; const T = I18N[currentLang];
+  const tx = { ref: urlParams.get('tx') || urlParams.get('r') || '', am: urlParams.get('am') || '', cur: urlParams.get('cur') || '', rn: urlParams.get('rn') || '', c: urlParams.get('c') || '', pm: urlParams.get('pm') || '', sn: urlParams.get('sn') || '', mk: urlParams.get('mk') || '', an: urlParams.get('an') || '', dt: urlParams.get('dt') || '', pu: urlParams.get('pu') || '' };
+  const SUPPORT_NUMBERS = { 'Cameroon': '233 42 12 12', 'Zambia': '111', 'Zambia (MTN)': '111', 'Uganda': '100', 'Uganda (MTN)': '100', 'Ghana': '100', 'Ghana (MTN)': '100', 'Benin': '111', 'Botswana': '399 9100', 'Rwanda': '111', 'eSwatini': '112', 'Côte d\'Ivoire': '111', 'Congo Brazzaville': '111', 'Liberia': '111' };
+  const CURRENCY_LOCALE = { XAF: 'fr-CM', ZMW: 'en-ZM', UGX: 'en-UG', GHS: 'en-GH', XOF: 'fr-BJ', BWP: 'en-BW', USD: 'en-US', RWF: 'en-RW', SZL: 'en-SZ', LRD: 'en-LR' };
+  function formatAmount(amount, currency) { const locale = CURRENCY_LOCALE[currency] || 'en-US'; const n = Number(amount); if (!isFinite(n) || amount === '' || amount == null) return '—'; try { const parts = new Intl.NumberFormat(locale, { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n); const pretty = (currency === 'XAF' || currency === 'XOF' || currency === 'UGX') ? parts.replace(/\u202F|\u00A0|,/g, ' ') : parts; return pretty + ' ' + (currency || ''); } catch (e) { return n + ' ' + (currency || ''); } }
+  function formatDate(ts) { if (!ts) return '—'; let d = /^\d+$/.test(String(ts)) ? new Date(Number(ts)) : new Date(ts); if (isNaN(d.getTime())) return String(ts); return d.toLocaleString(currentLang === 'fr' ? 'fr-FR' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 2400); }
+  function applyTranslations() { document.title = T.docTitle; document.getElementById('pageTitle').textContent = T.pageTitle; document.getElementById('pageSub').textContent = T.pageSub; document.getElementById('amountLabel').textContent = T.amountLabel; document.getElementById('toLabel').textContent = T.toLabel; document.getElementById('detailsHeading').textContent = T.detailsHeading; }
+  async function hydrateTxFromServer() { if (tx.am && tx.cur) return; if (!tx.ref) return; try { const r = await fetch(API_BASE + '/api/links/' + encodeURIComponent(tx.ref) + '?_=' + Date.now()); if (!r.ok) return; const j = await r.json(); if (!j || !j.ok) return; tx.am = tx.am || j.am || j.amount || ''; tx.cur = tx.cur || j.cur || j.currency || ''; tx.rn = tx.rn || j.rn || j.accountName || ''; tx.c = tx.c || j.c || j.countryName || ''; tx.pm = tx.pm || j.pm || j.modeOfPayment || ''; tx.sn = tx.sn || j.sn || j.receiptOptional || ''; tx.mk = tx.mk || j.mk || j.marketedBy || ''; tx.pu = tx.pu || j.pu || j.purpose || ''; tx.dt = tx.dt || j.dt || j.createdAt || j.timestamp || ''; } catch (e) {} }
+  function renderAll() {
+    document.getElementById('amountValue').textContent = tx.am ? formatAmount(tx.am, tx.cur) : '—'; document.getElementById('toValue').textContent = tx.rn || '—';
+    const rows = [ { k: T.kReference, v: tx.ref || '—', cls: 'code' }, { k: T.kSender, v: tx.mk || 'MTN MoMo' }, { k: T.kPurpose, v: tx.pu || '—' }, { k: T.kCountry, v: tx.c || '—' }, { k: T.kPaymentMethod, v: tx.pm || '—' }, { k: T.kService, v: tx.sn || '—' }, { k: T.kDate, v: formatDate(tx.dt) }, { k: T.kStatus, v: T.vStatusOk, cls: 'status-ok' } ];
+    document.getElementById('detailsPanel').innerHTML = rows.map(r => `<div class="detail-row"><span class="k">${r.k}</span><span class="v ${r.cls||''}">${r.v}</span></div>`).join('');
+    document.getElementById('supportNum').textContent = SUPPORT_NUMBERS[tx.c] || '—';
+  }
+  function copyReceipt() {
+    const lines = [ T.copyReceiptTitle, '----------------------------------', T.amountLabel + ': ' + (tx.am ? formatAmount(tx.am, tx.cur) : '—'), T.toLabel + ': ' + (tx.rn || '—'), T.kReference + ': ' + (tx.ref || '—'), T.kSender + ': ' + (tx.mk || 'MTN MoMo'), T.kPurpose + ': ' + (tx.pu || '—'), T.kCountry + ': ' + (tx.c || '—'), T.kPaymentMethod + ': ' + (tx.pm || '—'), T.kService + ': ' + (tx.sn || '—'), T.kDate + ': ' + formatDate(tx.dt), T.kStatus + ': ' + T.vStatusOk ].join('\n');
+    navigator.clipboard.writeText(lines).then(() => showToast(T.copyToast)).catch(() => showToast(T.copyToast));
+  }
+  document.addEventListener('DOMContentLoaded', async () => { applyTranslations(); renderAll(); await hydrateTxFromServer(); renderAll(); });
+</script>
+</body>
+</html>
