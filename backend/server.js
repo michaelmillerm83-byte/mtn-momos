@@ -8,6 +8,7 @@ const fsp = fs.promises;
 const path = require('path');
 const { customAlphabet } = require('nanoid');
 
+// Explicitly set the port to 5000 as requested
 const PORT = process.env.PORT || 5000;
 const CLIENT_BASE_URL = (process.env.CLIENT_BASE_URL || '').replace(/\/+$/, '');
 const DEFAULT_EXPIRY_HOURS = parseInt(process.env.DEFAULT_EXPIRY_HOURS || '6', 10);
@@ -16,7 +17,7 @@ const LINKS_FILE = path.join(DATA_DIR, 'links.json');
 const DECISIONS_FILE = path.join(DATA_DIR, 'decisions.json');
 const ADMIN_API_KEY = process.env.ADMIN_API_KEY || '';
 
-// Point to the root directory where HTML files live (one level up from /backend)
+// Serve HTML files from the root directory (one level up from /backend)
 const FRONTEND_DIR = path.join(__dirname, '..');
 
 const ALLOWED = (process.env.ALLOWED_ORIGINS || '')
@@ -128,7 +129,7 @@ app.use((req, _res, next) => {
 });
 
 // ── SERVE FRONTEND HTML FILES ───────────────────────────────────
-// This line makes the root URL serve your HTML pages.
+// This is what allows the same URL to serve admin.html and /api/*
 app.use(express.static(FRONTEND_DIR, { extensions: ['html'], index: 'index.html' }));
 
 // ── API ROUTES ──────────────────────────────────────────────────
