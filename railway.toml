@@ -2,5 +2,4 @@
 builder = "RAILPACK"
 
 [deploy]
-startCommand = "npm start"
-healthcheckPath = "/health"
+startCommand = "node backend/server.js"
